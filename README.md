@@ -57,6 +57,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Identifica vulnerabilidades em código ou configuração com classificação oficial (`CWE`, `MITRE ATT&CK`, `OWASP`) e orienta mitigação | "Pode revisar este trecho de código em busca de vulnerabilidades?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -103,6 +104,15 @@ Quero escolher meu próximo passo na Carreira AI Builder.
 - Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
 ```
 
+**🔒 Análise de vulnerabilidades**
+
+```
+Analise a segurança deste [código, arquivo ou configuração]:
+- Contexto: [ex: endpoint de login em Python com SQLite]
+- Trecho: [cole o código ou indique o arquivo]
+Me informe as vulnerabilidades com nome oficial e código (`CWE`/`MITRE ATT&CK`), impacto e como mitigar ou corrigir.
+```
+
 ---
 
 ## 🔄 Mantenha o DIO Agent atualizado
@@ -119,9 +129,14 @@ dio-agent/
 ├── AGENTS.md                Definição do agente (lida pelo harness)
 ├── CLAUDE.md                Atalho para o Claude Code
 ├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   ├── app.py               Exemplo de função de login com query parametrizada
+│   ├── persona.md           A personalidade e o tom do agente (inclui especialização em segurança)
+│   └── knowledge/
+│       ├── dio-platform.md
+│       ├── learning-experiences.md
+│       └── security-basics.md Fundamentos de Segurança da Informação (CIA, boas práticas, CWE/CVE/OWASP/MITRE)
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+│   └── vulnerability-analysis/ Skill de análise defensiva de vulnerabilidades
 └── docs/
     ├── glossary.md          Glossário de termos
     └── youcom-mcp.md        Como conectar a busca do You.com
